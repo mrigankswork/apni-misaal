@@ -14,7 +14,7 @@ Solo entry for the Sarvam Year-End Hackathon, Learn a New Skill track.
 4. **Bulbul** reads it aloud. The text is shown too.
 5. You explain it back, by voice or text. **Sarvam 105B** judges whether you got the core idea, and **Bulbul** speaks the feedback. If something is missing, you get a hint and can try again.
 
-All buttons, labels and messages are in Hindi and English. The photo is optional. If Gemma 4 is unavailable, the page shows the error and lets you type what is in the photo.
+Everything on screen is in Hinglish (Hindi in Latin letters), while the voice speaks natural Hindi. The photo is optional. If Gemma 4 is unavailable, the page shows the error and lets you type what is in the photo.
 
 ## Sarvam products used
 
@@ -22,7 +22,8 @@ All buttons, labels and messages are in Hindi and English. The photo is optional
 | --- | --- | --- |
 | Saaras | `saaras:v4` | Speech to text |
 | Gemma 4 on Token Factory | `gemma4` | Listing objects in the photo |
-| Sarvam 105B | `sarvam-105b` | Writing the explanation and checking the learner's reply |
+| Sarvam 105B | `sarvam-105b` | Writing the explanation, checking the learner's reply and turning both into Hinglish |
+| Transliteration | n/a | Backup for the Hinglish text |
 | Bulbul | `bulbul:v4-flash` | Text to speech |
 
 All calls go through the official `sarvamai` Python SDK.

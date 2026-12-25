@@ -7,56 +7,52 @@ const ICONS = {
   pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
 };
 
-// Every message is a [Hindi, English] pair.
 const TEXT = {
-  looking: ["फ़ोटो देख रहे हैं…", "Looking at your photo…"],
-  nothingSeen: ["फ़ोटो में कुछ साफ़ नहीं दिखा। चीज़ें खुद लिख दीजिए।", "Nothing was clear in the photo. Add the things yourself."],
-  badPhoto: ["यह फ़ोटो खुल नहीं पाई। JPEG या PNG चुनिए।", "This photo could not be opened. Choose a JPEG or PNG."],
-  photoFailed: ["फ़ोटो पढ़ी नहीं जा सकी। चीज़ें खुद लिख दीजिए।", "The photo could not be read. Add the things yourself."],
-  noQuestion: ["पहले अपना सवाल बोलिए या लिखिए।", "Speak or type your question first."],
-  noReply: ["पहले अपने शब्दों में समझाइए।", "Explain it in your own words first."],
-  thinking: ["आपकी मिसाल सोच रहे हैं…", "Thinking of your example…"],
-  checking: ["आपका जवाब देख रहे हैं…", "Checking your explanation…"],
-  voicing: ["आवाज़ तैयार हो रही है…", "Preparing the voice…"],
-  pressPlay: ["सुनने के लिए play दबाइए।", "Press play to listen."],
-  hearing: ["आपकी बात लिख रहे हैं…", "Writing down what you said…"],
-  silent: ["कुछ सुनाई नहीं दिया। फिर से बोलिए।", "Nothing was heard. Please try again."],
-  noRecording: ["यहाँ recording नहीं हो सकती। लिखकर बताइए।", "Recording does not work here. Please type instead."],
-  micBlocked: ["Mic की अनुमति नहीं मिली। Browser में mic चालू कीजिए या लिखिए।", "The mic is blocked. Allow it in your browser, or type instead."],
-  failed: ["कुछ गड़बड़ हुई। फिर से कोशिश कीजिए।", "Something went wrong. Please try again."],
+  looking: "Photo dekh rahe hain…",
+  nothingSeen: "Photo mein kuch saaf nahi dikha. Cheezein khud likh dijiye.",
+  badPhoto: "Ye photo khul nahi paayi. JPEG ya PNG chuniye.",
+  photoFailed: "Photo padhi nahi ja saki. Cheezein khud likh dijiye.",
+  noQuestion: "Pehle apna sawaal boliye ya likhiye.",
+  noReply: "Pehle apne shabdon mein samjhaiye.",
+  thinking: "Aapki misaal soch rahe hain…",
+  checking: "Aapka jawaab dekh rahe hain…",
+  voicing: "Awaaz taiyaar ho rahi hai…",
+  pressPlay: "Sunne ke liye play dabaiye.",
+  hearing: "Aapki baat likh rahe hain…",
+  silent: "Kuch sunaai nahi diya. Phir se boliye.",
+  noRecording: "Yahan recording nahi ho sakti. Likhkar bataiye.",
+  micBlocked: "Mic ki permission nahi mili. Browser mein mic on kijiye, ya likhkar bataiye.",
+  failed: "Kuch gadbad hui. Phir se koshish kijiye.",
 };
 
 const VERDICTS = {
-  understood: ["बहुत बढ़िया, आप समझ गए!", "You've got it!"],
-  partly: ["आप सही रास्ते पर हैं", "You're on the right track"],
-  not_yet: ["एक बार और कोशिश करते हैं", "Let's try once more"],
+  understood: "Bahut badhiya, aap samajh gaye!",
+  partly: "Aap sahi raaste par hain",
+  not_yet: "Ek baar aur koshish karte hain",
 };
 
-class Notice extends Error {
-  constructor(pair) {
-    super(pair[1]);
-    this.pair = pair;
+// An expected problem whose message is already written for the learner.
+class Notice extends Error {}
+
+function say(where, message = "", kind = "", detail = "") {
+  $(where).className = `status ${kind}`;
+  $(where).replaceChildren();
+  if (!message) return;
+  const main = document.createElement("strong");
+  main.textContent = message;
+  $(where).append(main);
+  if (detail) {
+    const small = document.createElement("span");
+    small.lang = "en";
+    small.textContent = detail;
+    $(where).append(small);
   }
 }
 
-function inEnglish(text) {
-  const span = document.createElement("span");
-  span.lang = "en";
-  span.textContent = text;
-  return span;
-}
-
-function say(where, pair, kind = "") {
-  $(where).className = `status ${kind}`;
-  if (!pair) return $(where).replaceChildren();
-  const hindi = document.createElement("strong");
-  hindi.textContent = pair[0];
-  $(where).replaceChildren(hindi, inEnglish(pair[1]));
-}
-
-// Server errors keep Sarvam's exact message, shown under the Hindi line.
+// Other errors keep the server's exact message underneath.
 function sayError(where, err, fallback = TEXT.failed) {
-  say(where, err instanceof Notice ? err.pair : [fallback[0], `${fallback[1]} (${err.message})`], "bad");
+  if (err instanceof Notice) say(where, err.message, "bad");
+  else say(where, fallback, "bad", err.message);
 }
 
 let locked = false;
@@ -90,7 +86,7 @@ function setupPlayer(id) {
   const time = document.createElement("output");
   button.type = "button";
   Object.assign(seek, { type: "range", min: 0, max: 100, step: 0.1, value: 0 });
-  seek.setAttribute("aria-label", "आवाज़ में आगे-पीछे जाइए / Seek");
+  seek.setAttribute("aria-label", "Awaaz mein aage peeche jaiye");
   root.append(button, seek, time);
 
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -99,7 +95,7 @@ function setupPlayer(id) {
     seek.value = total ? (audio.currentTime / total) * 100 : 0;
     time.textContent = `${clock(audio.currentTime)} / ${clock(total)}`;
     button.innerHTML = audio.paused ? ICONS.play : ICONS.pause;
-    button.setAttribute("aria-label", audio.paused ? "सुनिए / Play" : "रोकिए / Pause");
+    button.setAttribute("aria-label", audio.paused ? "Suniye" : "Rokiye");
   }
   for (const name of ["play", "pause", "ended", "timeupdate", "loadedmetadata", "seeked"]) audio.addEventListener(name, draw);
   seek.addEventListener("input", () => {
@@ -151,7 +147,7 @@ function drawThings() {
     remove.textContent = "×";
     remove.dataset.lock = "";
     remove.disabled = locked;
-    remove.setAttribute("aria-label", `${name}: हटाइए / Remove`);
+    remove.setAttribute("aria-label", `${name} hataiye`);
     remove.addEventListener("click", () => {
       things.splice(i, 1);
       drawThings();
@@ -163,7 +159,7 @@ function drawThings() {
 }
 
 function addThings(text) {
-  for (const part of text.split(/[,،\n]/)) {
+  for (const part of text.split(/[,\n]/)) {
     const name = part.trim().slice(0, 60);
     if (name && !things.includes(name) && things.length < MAX_THINGS) things.push(name);
   }
@@ -218,7 +214,7 @@ async function usePhoto(file) {
     say("photoStatus", TEXT.looking, "busy");
     const { objects } = await post("/api/objects", small);
     addThings(objects);
-    say("photoStatus", things.length ? null : TEXT.nothingSeen);
+    say("photoStatus", things.length ? "" : TEXT.nothingSeen);
   } catch (err) {
     sayError("photoStatus", err, TEXT.photoFailed);
   } finally {
@@ -245,11 +241,9 @@ const MAX_RECORD_SECONDS = 28; // Saaras accepts up to 30 seconds per request
 function setupMic({ button, idleText, box, form, where }) {
   let recorder = null;
 
-  function label(icon, pair, pressed) {
+  function label(icon, text, pressed) {
     $(button).innerHTML = ICONS[icon];
-    const words = document.createElement("span");
-    words.append(`${pair[0]} `, inEnglish(pair[1]));
-    $(button).append(words);
+    $(button).append(text);
     $(button).setAttribute("aria-pressed", String(pressed));
   }
 
@@ -308,8 +302,8 @@ function setupMic({ button, idleText, box, form, where }) {
     }
 
     let left = MAX_RECORD_SECONDS;
-    const count = () => say(where, [`बोलिए… ${left} सेकंड बाकी`, `Speak now, ${left} seconds left`]);
-    label("stop", ["हो गया", "Done"], true);
+    const count = () => say(where, `Boliye… ${left} second baaki`);
+    label("stop", "Ho gaya", true);
     $(button).disabled = false;
     count();
     timer = setInterval(() => {
@@ -320,8 +314,8 @@ function setupMic({ button, idleText, box, form, where }) {
   });
 }
 
-setupMic({ button: "mic", idleText: ["बोलकर पूछिए", "Ask aloud"], box: "question", form: "form", where: "status" });
-setupMic({ button: "replyMic", idleText: ["बोलकर समझाइए", "Say it aloud"], box: "reply", form: "replyForm", where: "replyStatus" });
+setupMic({ button: "mic", idleText: "Bolkar puchiye", box: "question", form: "form", where: "status" });
+setupMic({ button: "replyMic", idleText: "Bolkar samjhaiye", box: "reply", form: "replyForm", where: "replyStatus" });
 
 // ---- Lesson ----
 
@@ -331,7 +325,8 @@ document.querySelectorAll("[data-q]").forEach((idea) =>
     $("ask").focus();
   }));
 
-let lesson = null; // the question and explanation the learner is replying to
+// The page shows Hinglish. The server and the voice get the original Hindi.
+let lesson = null;
 
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -347,9 +342,9 @@ $("form").addEventListener("submit", async (event) => {
   say("replyStatus");
   try {
     say("status", TEXT.thinking, "busy");
-    const { text } = await post("/api/explain", { question, objects: things.join(", ") });
+    const { text, hinglish } = await post("/api/explain", { question, objects: things.join(", ") });
     lesson = { question, explanation: text };
-    $("answerText").textContent = text;
+    $("answerText").textContent = hinglish;
     $("answer").hidden = false;
     reveal("answer");
     await speak(text, answerPlayer, "status");
@@ -371,10 +366,10 @@ $("replyForm").addEventListener("submit", async (event) => {
   $("feedback").hidden = feedbackPlayer.root.hidden = true;
   try {
     say("replyStatus", TEXT.checking, "busy");
-    const { verdict, feedback } = await post("/api/check", { ...lesson, reply });
+    const { verdict, feedback, hinglish } = await post("/api/check", { ...lesson, reply });
     $("feedback").dataset.verdict = verdict;
-    $("verdict").replaceChildren(VERDICTS[verdict][0], " ", inEnglish(VERDICTS[verdict][1]));
-    $("feedbackText").textContent = feedback;
+    $("verdict").textContent = VERDICTS[verdict];
+    $("feedbackText").textContent = hinglish;
     $("feedback").hidden = false;
     await speak(feedback, feedbackPlayer, "replyStatus");
   } catch (err) {

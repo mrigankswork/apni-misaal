@@ -1,77 +1,77 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi-Latn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>अपनी मिसाल · Apni Misaal</title>
+<title>Apni Misaal</title>
 <meta name="description" content="A voice teacher that explains new ideas in Hindi using things from your own photo.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231440b8'/><text x='16' y='24' font-size='21' font-weight='700' text-anchor='middle' fill='%23ffd42e'>अ</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231440b8'/><text x='16' y='24' font-size='21' font-weight='700' text-anchor='middle' fill='%23ffd42e'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=3">
+<link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
 <header class="board">
-  <h1><span>अपनी मिसाल</span> <span class="roman" lang="en">Apni Misaal</span></h1>
-  <p>नई बात सीखिए, अपनी ही चीज़ों से। <span lang="en">Learn new ideas from your own things.</span></p>
+  <h1>Apni Misaal</h1>
+  <p>Nayi baat seekhiye, apni hi cheezon se.</p>
 </header>
 
 <main>
   <section class="photo" aria-labelledby="photoTitle">
-    <h2 id="photoTitle">आपकी फ़ोटो <span lang="en">Your photo</span></h2>
+    <h2 id="photoTitle">Aapki photo</h2>
     <input type="file" id="photo" class="sr" accept="image/*" data-lock>
     <label for="photo" id="drop">
-      <img id="preview" alt="आपकी चुनी हुई फ़ोटो / Your chosen photo" hidden>
+      <img id="preview" alt="Aapki chuni hui photo" hidden>
       <span id="dropText">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.6"/></svg>
-        <strong>दुकान, रसोई या मेज़ की फ़ोटो चुनिए</strong>
-        <span lang="en">Choose a photo of your shop, kitchen or desk</span>
+        <strong>Photo chuniye</strong>
+        <span>Dukaan, rasoi ya mez, kuch bhi chalega</span>
       </span>
-      <span id="change" hidden>फ़ोटो बदलिए <span lang="en">Change photo</span></span>
+      <span id="change" hidden>Photo badliye</span>
     </label>
     <p id="photoStatus" class="status" role="status"></p>
 
     <div id="things" hidden>
-      <h3>फ़ोटो की चीज़ें <span lang="en">Things in the photo</span></h3>
+      <h3>Photo mein ye cheezein hain</h3>
       <ul id="tags"></ul>
       <div class="add">
-        <label class="sr" for="newThing">कोई चीज़ जोड़िए / Add a thing</label>
-        <input id="newThing" maxlength="60" placeholder="और चीज़ लिखिए / Add a thing" autocomplete="off" data-lock>
-        <button type="button" id="addThing" class="plain" data-lock>जोड़िए <span lang="en">Add</span></button>
+        <label class="sr" for="newThing">Koi cheez jodiye</label>
+        <input id="newThing" maxlength="60" placeholder="Aur koi cheez likhiye" autocomplete="off" data-lock>
+        <button type="button" id="addThing" class="plain" data-lock>Jodiye</button>
       </div>
     </div>
   </section>
 
   <div class="lesson">
     <form id="form">
-      <h2><label for="question">क्या सीखना है? <span lang="en">What do you want to learn?</span></label></h2>
-      <textarea id="question" rows="2" maxlength="500" placeholder="Compound interest क्या होता है?" data-lock></textarea>
+      <h2><label for="question">Kya seekhna hai?</label></h2>
+      <textarea id="question" rows="2" maxlength="500" placeholder="Compound interest kya hota hai?" data-lock></textarea>
       <div class="ideas">
-        <button type="button" data-lock data-q="Compound interest क्या होता है?">Compound interest</button>
-        <button type="button" data-lock data-q="GST क्या होता है?">GST</button>
-        <button type="button" data-lock data-q="Profit margin और markup में क्या फ़र्क है?">Margin vs markup</button>
-        <button type="button" data-lock data-q="Density क्या होती है?">Density</button>
+        <button type="button" data-lock data-q="Compound interest kya hota hai?">Compound interest</button>
+        <button type="button" data-lock data-q="GST kya hota hai?">GST</button>
+        <button type="button" data-lock data-q="Profit margin aur markup mein kya fark hai?">Margin aur markup</button>
+        <button type="button" data-lock data-q="Density kya hoti hai?">Density</button>
       </div>
       <div class="row">
         <button type="button" id="mic" class="mic" aria-pressed="false" data-lock></button>
-        <button id="ask" class="main" data-lock>समझाइए <span lang="en">Explain</span></button>
+        <button id="ask" class="main" data-lock>Samjhaiye</button>
       </div>
       <p id="status" class="status" role="status"></p>
     </form>
 
     <section id="answer" hidden>
-      <h2>आपकी मिसाल <span lang="en">Your example</span></h2>
+      <h2>Aapki misaal</h2>
       <p id="answerText" class="speech"></p>
       <div id="answerPlayer" class="player" hidden></div>
 
       <form id="replyForm">
-        <h2><label for="reply">अब आप समझाइए <span lang="en">Now explain it back</span></label></h2>
-        <p class="hint">अपने शब्दों में, जैसे किसी दोस्त को बता रहे हों। <span lang="en">In your own words, as if telling a friend.</span></p>
+        <h2><label for="reply">Ab aap samjhaiye</label></h2>
+        <p class="hint">Apne shabdon mein, jaise kisi dost ko bata rahe hon.</p>
         <textarea id="reply" rows="3" maxlength="1000" data-lock></textarea>
         <div class="row">
           <button type="button" id="replyMic" class="mic" aria-pressed="false" data-lock></button>
-          <button id="check" class="main" data-lock>जाँचिए <span lang="en">Check</span></button>
+          <button id="check" class="main" data-lock>Check kijiye</button>
         </div>
         <p id="replyStatus" class="status" role="status"></p>
       </form>
@@ -85,7 +85,7 @@
   </div>
 </main>
 
-<footer>Sarvam 105B, Gemma 4, Saaras, Bulbul <span>·</span> AI से गलती हो सकती है। <span lang="en">AI can make mistakes.</span></footer>
-<script src="/static/app.js?v=2"></script>
+<footer>Sarvam 105B, Gemma 4, Saaras, Bulbul <span>·</span> AI se galti ho sakti hai.</footer>
+<script src="/static/app.js?v=3"></script>
 </body>
 </html>
