@@ -2,7 +2,7 @@
 
 A voice teacher that explains new concepts in Hindi using things from your own photos.
 
-A shopkeeper uploads a photo of the shop and asks "compound interest kya hota hai?". Apni Misaal answers aloud with an example built from items in that photo, then asks the shopkeeper to explain the idea back.
+A shopkeeper uploads a photo of the shop and asks "compound interest kya hota hai?". Apni Misaal answers aloud with an example built from items in that photo, then asks the shopkeeper to explain the idea back and tells them what they got right and what is missing.
 
 Solo entry for the Sarvam Year-End Hackathon, Learn a New Skill track.
 
@@ -12,6 +12,7 @@ Solo entry for the Sarvam Year-End Hackathon, Learn a New Skill track.
 2. Type a question, or record it (up to 28 seconds). **Saaras** turns speech into text.
 3. **Sarvam 105B** writes a short Hindi explanation around those things, ending with a question for you.
 4. **Bulbul** reads it aloud. The text is shown too.
+5. You explain it back, by voice or text. **Sarvam 105B** judges whether you got the core idea, and **Bulbul** speaks the feedback. If something is missing, you get a hint and can try again.
 
 The photo is optional. If Gemma 4 is unavailable, the page shows the error and lets you type what is in the photo.
 
@@ -21,7 +22,7 @@ The photo is optional. If Gemma 4 is unavailable, the page shows the error and l
 | --- | --- | --- |
 | Saaras | `saaras:v4` | Speech to text |
 | Gemma 4 on Token Factory | `gemma4` | Listing objects in the photo |
-| Sarvam 105B | `sarvam-105b` | Writing the explanation |
+| Sarvam 105B | `sarvam-105b` | Writing the explanation and checking the learner's reply |
 | Bulbul | `bulbul:v4-flash` | Text to speech |
 
 All calls go through the official `sarvamai` Python SDK.
@@ -55,8 +56,8 @@ On an exFAT drive, create the virtual environment on your internal disk instead,
 
 ## Current limits
 
-- The app doesn't check the learner's explanation yet; it only asks for it.
-- Explanations are written by an AI model and can contain mistakes.
+- Explanations and feedback come from an AI model and can contain mistakes.
+- Nothing is remembered between questions or after a page reload.
 - There is no login or rate limiting, so don't host it publicly with your own key as it is.
 
 ## Code
