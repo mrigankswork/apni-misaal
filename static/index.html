@@ -23,6 +23,10 @@
   #status.bad { color:var(--bad); }
   #answer { padding-top:20px; border-top:1px solid var(--line); }
   #answerText { font-size:20px; line-height:1.75; white-space:pre-wrap; }
+  input[type=file] { width:100%; font:inherit; }
+  input[type=file]::file-selector-button { min-height:44px; margin-right:12px; padding:8px 16px; font:inherit; font-weight:600; color:var(--go); background:#fff; border:1px solid var(--go); border-radius:8px; cursor:pointer; }
+  #preview { display:block; width:100%; max-height:320px; margin-top:12px; object-fit:contain; background:#e6ebe4; border-radius:8px; }
+  .hint { margin:4px 0 0; font-size:15px; color:var(--soft); }
   audio { width:100%; }
   [hidden] { display:none !important; }
 </style>
@@ -33,6 +37,16 @@
   <p class="sub">नई बातें सीखिए, अपनी ही चीज़ों की मिसाल से।</p>
 
   <form id="form">
+    <div class="field">
+      <label for="photo">आपकी फ़ोटो</label>
+      <input type="file" id="photo" accept="image/*">
+      <img id="preview" alt="आपकी चुनी हुई फ़ोटो" hidden>
+    </div>
+    <div class="field" id="objectsField" hidden>
+      <label for="objects">फ़ोटो में ये चीज़ें हैं</label>
+      <textarea id="objects" rows="2" maxlength="1000" placeholder="जैसे: चावल की बोरियाँ, तराज़ू, बिस्कुट के पैकेट"></textarea>
+      <p class="hint">कुछ गलत हो तो यहाँ ठीक कर दीजिए।</p>
+    </div>
     <div class="field">
       <label for="question">आपका सवाल</label>
       <textarea id="question" rows="2" maxlength="500" placeholder="Compound interest kya hota hai?"></textarea>
