@@ -3,95 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apni Misaal</title>
-<style>
-  :root { --ink:#1f2a24; --soft:#5d6a62; --line:#d5ddd6; --bg:#f3f6f1; --go:#17633f; --bad:#a3271c; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, "Noto Sans Devanagari", sans-serif; }
-  main { max-width:640px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { margin:0; font-size:32px; line-height:1.2; }
-  .sub { margin:6px 0 28px; color:var(--soft); }
-  label { display:block; font-weight:600; margin-bottom:6px; }
-  textarea { width:100%; padding:12px; font:inherit; color:inherit; background:#fff; border:1px solid var(--line); border-radius:8px; resize:vertical; }
-  button { min-height:44px; padding:10px 18px; font:inherit; font-weight:600; border-radius:8px; border:1px solid var(--go); background:#fff; color:var(--go); cursor:pointer; }
-  button.main { background:var(--go); color:#fff; }
-  button:disabled { opacity:.5; cursor:default; }
-  #replyForm { margin-top:32px; padding-top:20px; border-top:1px solid var(--line); }
-  h2 { margin:0 0 14px; font-size:24px; line-height:1.3; }
-  h3 { margin:0; font-size:20px; }
-  #feedback { padding:18px 20px; background:#fff; border:1px solid var(--line); border-radius:8px; }
-  #feedback[data-verdict=understood] h3 { color:var(--go); }
-  #feedback[data-verdict=partly] h3 { color:#8a5a00; }
-  #feedback[data-verdict=not_yet] h3 { color:var(--bad); }
-  #feedbackText { margin:8px 0 14px; }
-  button[aria-pressed=true] { color:#fff; background:var(--bad); border-color:var(--bad); }
-  :focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
-  .field { margin-bottom:22px; }
-  .row { display:flex; flex-wrap:wrap; gap:10px; }
-  .status { min-height:28px; margin:14px 0; color:var(--soft); }
-  .status.bad { color:var(--bad); }
-  #answer { padding-top:20px; border-top:1px solid var(--line); }
-  #answerText, #feedbackText { font-size:20px; line-height:1.75; white-space:pre-wrap; }
-  input[type=file] { width:100%; font:inherit; }
-  input[type=file]::file-selector-button { min-height:44px; margin-right:12px; padding:8px 16px; font:inherit; font-weight:600; color:var(--go); background:#fff; border:1px solid var(--go); border-radius:8px; cursor:pointer; }
-  #preview { display:block; width:100%; max-height:320px; margin-top:12px; object-fit:contain; background:#e6ebe4; border-radius:8px; }
-  .hint { margin:4px 0 0; font-size:15px; color:var(--soft); }
-  audio { width:100%; }
-  [hidden] { display:none !important; }
-</style>
+<title>अपनी मिसाल · Apni Misaal</title>
+<meta name="description" content="A voice teacher that explains new ideas in Hindi using things from your own photo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231440b8'/><text x='16' y='24' font-size='21' font-weight='700' text-anchor='middle' fill='%23ffd42e'>अ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=3">
 </head>
 <body>
+<header class="board">
+  <h1><span>अपनी मिसाल</span> <span class="roman" lang="en">Apni Misaal</span></h1>
+  <p>नई बात सीखिए, अपनी ही चीज़ों से। <span lang="en">Learn new ideas from your own things.</span></p>
+</header>
+
 <main>
-  <h1>अपनी मिसाल</h1>
-  <p class="sub">नई बातें सीखिए, अपनी ही चीज़ों की मिसाल से।</p>
+  <section class="photo" aria-labelledby="photoTitle">
+    <h2 id="photoTitle">आपकी फ़ोटो <span lang="en">Your photo</span></h2>
+    <input type="file" id="photo" class="sr" accept="image/*" data-lock>
+    <label for="photo" id="drop">
+      <img id="preview" alt="आपकी चुनी हुई फ़ोटो / Your chosen photo" hidden>
+      <span id="dropText">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.6"/></svg>
+        <strong>दुकान, रसोई या मेज़ की फ़ोटो चुनिए</strong>
+        <span lang="en">Choose a photo of your shop, kitchen or desk</span>
+      </span>
+      <span id="change" hidden>फ़ोटो बदलिए <span lang="en">Change photo</span></span>
+    </label>
+    <p id="photoStatus" class="status" role="status"></p>
 
-  <form id="form">
-    <div class="field">
-      <label for="photo">आपकी फ़ोटो</label>
-      <input type="file" id="photo" accept="image/*">
-      <img id="preview" alt="आपकी चुनी हुई फ़ोटो" hidden>
-    </div>
-    <div class="field" id="objectsField" hidden>
-      <label for="objects">फ़ोटो में ये चीज़ें हैं</label>
-      <textarea id="objects" rows="2" maxlength="1000" placeholder="जैसे: चावल की बोरियाँ, तराज़ू, बिस्कुट के पैकेट"></textarea>
-      <p class="hint">कुछ गलत हो तो यहाँ ठीक कर दीजिए।</p>
-    </div>
-    <div class="field">
-      <label for="question">आपका सवाल</label>
-      <textarea id="question" rows="2" maxlength="500" placeholder="Compound interest kya hota hai?"></textarea>
-    </div>
-    <div class="row">
-      <button class="main" id="ask">समझाइए</button>
-      <button type="button" id="mic" aria-pressed="false">बोलकर पूछिए</button>
-    </div>
-  </form>
-
-  <p id="status" class="status" role="status"></p>
-
-  <section id="answer" hidden>
-    <p id="answerText"></p>
-    <audio id="audio" controls hidden></audio>
-
-    <form id="replyForm">
-      <h2>अब आपकी बारी</h2>
-      <div class="field">
-        <label for="reply">अपने शब्दों में समझाइए</label>
-        <textarea id="reply" rows="3" maxlength="1000"></textarea>
+    <div id="things" hidden>
+      <h3>फ़ोटो की चीज़ें <span lang="en">Things in the photo</span></h3>
+      <ul id="tags"></ul>
+      <div class="add">
+        <label class="sr" for="newThing">कोई चीज़ जोड़िए / Add a thing</label>
+        <input id="newThing" maxlength="60" placeholder="और चीज़ लिखिए / Add a thing" autocomplete="off" data-lock>
+        <button type="button" id="addThing" class="plain" data-lock>जोड़िए <span lang="en">Add</span></button>
       </div>
-      <div class="row">
-        <button class="main" id="check">जाँचिए</button>
-        <button type="button" id="replyMic" aria-pressed="false">बोलकर समझाइए</button>
-      </div>
-      <p id="replyStatus" class="status" role="status"></p>
-    </form>
-
-    <div id="feedback" hidden>
-      <h3 id="verdict"></h3>
-      <p id="feedbackText"></p>
-      <audio id="feedbackAudio" controls hidden></audio>
     </div>
   </section>
+
+  <div class="lesson">
+    <form id="form">
+      <h2><label for="question">क्या सीखना है? <span lang="en">What do you want to learn?</span></label></h2>
+      <textarea id="question" rows="2" maxlength="500" placeholder="Compound interest क्या होता है?" data-lock></textarea>
+      <div class="ideas">
+        <button type="button" data-lock data-q="Compound interest क्या होता है?">Compound interest</button>
+        <button type="button" data-lock data-q="GST क्या होता है?">GST</button>
+        <button type="button" data-lock data-q="Profit margin और markup में क्या फ़र्क है?">Margin vs markup</button>
+        <button type="button" data-lock data-q="Density क्या होती है?">Density</button>
+      </div>
+      <div class="row">
+        <button type="button" id="mic" class="mic" aria-pressed="false" data-lock></button>
+        <button id="ask" class="main" data-lock>समझाइए <span lang="en">Explain</span></button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </form>
+
+    <section id="answer" hidden>
+      <h2>आपकी मिसाल <span lang="en">Your example</span></h2>
+      <p id="answerText" class="speech"></p>
+      <div id="answerPlayer" class="player" hidden></div>
+
+      <form id="replyForm">
+        <h2><label for="reply">अब आप समझाइए <span lang="en">Now explain it back</span></label></h2>
+        <p class="hint">अपने शब्दों में, जैसे किसी दोस्त को बता रहे हों। <span lang="en">In your own words, as if telling a friend.</span></p>
+        <textarea id="reply" rows="3" maxlength="1000" data-lock></textarea>
+        <div class="row">
+          <button type="button" id="replyMic" class="mic" aria-pressed="false" data-lock></button>
+          <button id="check" class="main" data-lock>जाँचिए <span lang="en">Check</span></button>
+        </div>
+        <p id="replyStatus" class="status" role="status"></p>
+      </form>
+
+      <div id="feedback" hidden>
+        <h3 id="verdict"></h3>
+        <p id="feedbackText" class="speech"></p>
+        <div id="feedbackPlayer" class="player" hidden></div>
+      </div>
+    </section>
+  </div>
 </main>
-<script src="/static/app.js"></script>
+
+<footer>Sarvam 105B, Gemma 4, Saaras, Bulbul <span>·</span> AI से गलती हो सकती है। <span lang="en">AI can make mistakes.</span></footer>
+<script src="/static/app.js?v=2"></script>
 </body>
 </html>

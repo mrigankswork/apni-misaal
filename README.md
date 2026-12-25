@@ -14,7 +14,7 @@ Solo entry for the Sarvam Year-End Hackathon, Learn a New Skill track.
 4. **Bulbul** reads it aloud. The text is shown too.
 5. You explain it back, by voice or text. **Sarvam 105B** judges whether you got the core idea, and **Bulbul** speaks the feedback. If something is missing, you get a hint and can try again.
 
-The photo is optional. If Gemma 4 is unavailable, the page shows the error and lets you type what is in the photo.
+All buttons, labels and messages are in Hindi and English. The photo is optional. If Gemma 4 is unavailable, the page shows the error and lets you type what is in the photo.
 
 ## Sarvam products used
 
