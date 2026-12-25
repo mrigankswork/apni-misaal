@@ -16,6 +16,7 @@
   button { min-height:44px; padding:10px 18px; font:inherit; font-weight:600; border-radius:8px; border:1px solid var(--go); background:#fff; color:var(--go); cursor:pointer; }
   button.main { background:var(--go); color:#fff; }
   button:disabled { opacity:.5; cursor:default; }
+  #mic[aria-pressed=true] { color:#fff; background:var(--bad); border-color:var(--bad); }
   :focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
   .field { margin-bottom:22px; }
   .row { display:flex; flex-wrap:wrap; gap:10px; }
@@ -51,7 +52,10 @@
       <label for="question">आपका सवाल</label>
       <textarea id="question" rows="2" maxlength="500" placeholder="Compound interest kya hota hai?"></textarea>
     </div>
-    <button class="main" id="ask">समझाइए</button>
+    <div class="row">
+      <button class="main" id="ask">समझाइए</button>
+      <button type="button" id="mic" aria-pressed="false">बोलकर पूछिए</button>
+    </div>
   </form>
 
   <p id="status" role="status"></p>

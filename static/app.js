@@ -46,7 +46,7 @@ $("photo").addEventListener("change", async () => {
   $("objectsField").hidden = true;
   if (!file) return say("");
 
-  $("photo").disabled = $("ask").disabled = true;
+  $("photo").disabled = $("ask").disabled = $("mic").disabled = true;
   try {
     let small;
     try {
@@ -65,8 +65,78 @@ $("photo").addEventListener("change", async () => {
     say(`${err.message} आप फ़ोटो की चीज़ें नीचे खुद लिख सकते हैं।`, true);
   } finally {
     $("objectsField").hidden = false;
-    $("photo").disabled = $("ask").disabled = false;
+    $("photo").disabled = $("ask").disabled = $("mic").disabled = false;
   }
+});
+
+const MAX_RECORD_SECONDS = 28; // Saaras accepts up to 30 seconds per request
+let recorder = null;
+
+function micIdle() {
+  recorder = null;
+  $("mic").textContent = "बोलकर पूछिए";
+  $("mic").setAttribute("aria-pressed", "false");
+  $("mic").disabled = $("ask").disabled = $("photo").disabled = false;
+}
+
+$("mic").addEventListener("click", async () => {
+  if (recorder) {
+    if (recorder.state === "recording") recorder.stop();
+    return;
+  }
+  if (!navigator.mediaDevices || !window.MediaRecorder) {
+    return say("इस browser में recording नहीं हो सकती। सवाल लिख दीजिए।", true);
+  }
+  $("mic").disabled = $("ask").disabled = $("photo").disabled = true;
+  $("audio").pause();
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    micIdle();
+    return say("Mic की अनुमति नहीं मिली। Browser में mic चालू कीजिए या सवाल लिख दीजिए।", true);
+  }
+
+  let timer;
+  try {
+    const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"]
+      .find((t) => MediaRecorder.isTypeSupported(t));
+    const chunks = [];
+    recorder = new MediaRecorder(stream, { ...(type && { mimeType: type }), audioBitsPerSecond: 32000 });
+    recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    recorder.onstop = async () => {
+      clearInterval(timer);
+      stream.getTracks().forEach((track) => track.stop());
+      $("mic").disabled = true;
+      try {
+        say("आपका सवाल सुन रहे हैं…");
+        const { text } = await post("/api/transcribe", new Blob(chunks, { type: recorder.mimeType }));
+        if (!text) throw new Error("कुछ सुनाई नहीं दिया। फिर से बोलिए।");
+        $("question").value = text;
+        micIdle();
+        $("form").requestSubmit();
+      } catch (err) {
+        micIdle();
+        say(err.message, true);
+      }
+    };
+    recorder.start();
+  } catch {
+    stream.getTracks().forEach((track) => track.stop());
+    micIdle();
+    return say("Recording शुरू नहीं हो पाई। सवाल लिख दीजिए।", true);
+  }
+
+  let left = MAX_RECORD_SECONDS;
+  $("mic").textContent = "रोकिए";
+  $("mic").setAttribute("aria-pressed", "true");
+  $("mic").disabled = false;
+  say(`बोलिए… ${left} सेकंड`);
+  timer = setInterval(() => {
+    left -= 1;
+    if (left <= 0) recorder.stop();
+    else say(`बोलिए… ${left} सेकंड`);
+  }, 1000);
 });
 
 $("form").addEventListener("submit", async (event) => {
@@ -74,7 +144,7 @@ $("form").addEventListener("submit", async (event) => {
   const question = $("question").value.trim();
   if (!question) return say("पहले अपना सवाल लिखिए।", true);
 
-  $("ask").disabled = true;
+  $("ask").disabled = $("mic").disabled = $("photo").disabled = true;
   $("audio").pause();
   $("audio").hidden = true;
   $("answer").hidden = true;
@@ -94,6 +164,6 @@ $("form").addEventListener("submit", async (event) => {
   } catch (err) {
     say(err.message, true);
   } finally {
-    $("ask").disabled = false;
+    $("ask").disabled = $("mic").disabled = $("photo").disabled = false;
   }
 });

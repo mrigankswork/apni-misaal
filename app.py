@@ -19,11 +19,14 @@ load_dotenv(BASE / ".env")
 
 CHAT_MODEL = "sarvam-105b"
 VISION_MODEL = "gemma4"
+STT_MODEL = "saaras:v4"
 TTS_MODEL = "bulbul:v4-flash"
 TTS_SPEAKER = "aparna_hi_customer"
 TTS_MAX_CHARS = 2500  # limit of the text-to-speech REST endpoint
 MAX_PHOTO_BYTES = 4 * 1024 * 1024  # the page shrinks photos well below this
 PHOTO_TYPES = {"image/jpeg", "image/png", "image/webp"}
+MAX_AUDIO_BYTES = 3 * 1024 * 1024  # the page stops recording before Saaras's 30 second limit
+AUDIO_TYPES = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg"}  # what browsers record
 
 VISION_PROMPT = """List up to 8 distinct physical things clearly visible in this photo that a teacher could use in an example.
 Reply in English with one comma-separated line only, most prominent first. Add a count or colour when it is obvious.
@@ -122,6 +125,24 @@ async def objects_in_photo(request: Request):
     if found.upper() == "NONE":
         found = ""
     return {"objects": found[:1000], "tokens": res.usage.total_tokens if res.usage else None}
+
+
+@app.post("/api/transcribe")
+async def transcribe(request: Request):
+    mime = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if mime not in AUDIO_TYPES:
+        raise HTTPException(415, "This recording format is not supported.")
+    audio = await read_in_memory(request, MAX_AUDIO_BYTES, "recording")
+    try:
+        res = await client().speech_to_text.transcribe(
+            file=(f"question.{AUDIO_TYPES[mime]}", audio, mime),
+            model=STT_MODEL,
+            mode="codemix",  # keeps English terms such as "compound interest" in English
+            language_code="hi-IN",
+        )
+    except (ApiError, httpx.HTTPError) as err:
+        raise api_failure("Saaras", err)
+    return {"text": (res.transcript or "").strip()[:500]}
 
 
 @app.post("/api/explain")
