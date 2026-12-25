@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apni Misaal</title>
+<style>
+  :root { --ink:#1f2a24; --soft:#5d6a62; --line:#d5ddd6; --bg:#f3f6f1; --go:#17633f; --bad:#a3271c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, "Noto Sans Devanagari", sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { margin:0; font-size:32px; line-height:1.2; }
+  .sub { margin:6px 0 28px; color:var(--soft); }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  textarea { width:100%; padding:12px; font:inherit; color:inherit; background:#fff; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  button { min-height:44px; padding:10px 18px; font:inherit; font-weight:600; border-radius:8px; border:1px solid var(--go); background:#fff; color:var(--go); cursor:pointer; }
+  button.main { background:var(--go); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  :focus-visible { outline:3px solid #e0a526; outline-offset:2px; }
+  .field { margin-bottom:22px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; }
+  #status { min-height:28px; margin:14px 0; color:var(--soft); }
+  #status.bad { color:var(--bad); }
+  #answer { padding-top:20px; border-top:1px solid var(--line); }
+  #answerText { font-size:20px; line-height:1.75; white-space:pre-wrap; }
+  audio { width:100%; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>अपनी मिसाल</h1>
+  <p class="sub">नई बातें सीखिए, अपनी ही चीज़ों की मिसाल से।</p>
+
+  <form id="form">
+    <div class="field">
+      <label for="question">आपका सवाल</label>
+      <textarea id="question" rows="2" maxlength="500" placeholder="Compound interest kya hota hai?"></textarea>
+    </div>
+    <button class="main" id="ask">समझाइए</button>
+  </form>
+
+  <p id="status" role="status"></p>
+
+  <section id="answer" hidden>
+    <p id="answerText"></p>
+    <audio id="audio" controls hidden></audio>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
