@@ -15,6 +15,7 @@ const TEXT = {
   noQuestion: "Pehle apna sawaal boliye ya likhiye.",
   noReply: "Pehle apne shabdon mein samjhaiye.",
   thinking: "Aapki misaal soch rahe hain…",
+  rethinking: "Aasaan shabdon mein nayi misaal soch rahe hain…",
   checking: "Aapka jawaab dekh rahe hain…",
   voicing: "Awaaz taiyaar ho rahi hai…",
   pressPlay: "Sunne ke liye play dabaiye.",
@@ -340,6 +341,7 @@ $("form").addEventListener("submit", async (event) => {
   $("answer").hidden = $("feedback").hidden = answerPlayer.root.hidden = true;
   $("reply").value = "";
   say("replyStatus");
+  say("againStatus");
   try {
     say("status", TEXT.thinking, "busy");
     const { text, hinglish } = await post("/api/explain", { question, objects: things.join(", ") });
@@ -350,6 +352,30 @@ $("form").addEventListener("submit", async (event) => {
     await speak(text, answerPlayer, "status");
   } catch (err) {
     sayError("status", err);
+  } finally {
+    lock(false);
+  }
+});
+
+// Same question, new example. The old answer stays on screen until the new one is ready.
+$("again").addEventListener("click", async () => {
+  if (locked || !lesson) return;
+  lock(true);
+  stopAudio();
+  try {
+    say("againStatus", TEXT.rethinking, "busy");
+    const { question, explanation: previous } = lesson;
+    const { text, hinglish } = await post("/api/explain", { question, objects: things.join(", "), previous });
+    lesson = { question, explanation: text }; // the explain-back check now uses this one
+    $("answerText").textContent = hinglish;
+    $("feedback").hidden = answerPlayer.root.hidden = true;
+    $("reply").value = "";
+    say("status");
+    say("replyStatus");
+    reveal("answer");
+    await speak(text, answerPlayer, "againStatus");
+  } catch (err) {
+    sayError("againStatus", err);
   } finally {
     lock(false);
   }
