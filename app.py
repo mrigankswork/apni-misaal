@@ -53,8 +53,9 @@ Rules:
 
 AGAIN_PROMPT = """The learner did not understand your previous explanation, given below. Explain the same concept again.
 - Use simpler words and shorter sentences, and break the idea into smaller steps.
-- Build a clearly different example: a different main object and a different situation. If another object from the photo fits the concept, use it; otherwise use an everyday Indian example.
-- Do not reuse the previous example, its sentences or its numbers, and do not mention the previous explanation.
+- Build a clearly different example. First note what happens in the previous one: who does what, and why. Then change the situation itself, not only the object and the numbers. For example, if it was about buying on credit, use saving money or lending to a friend instead; if it was about selling, use cooking, travel or sharing at home.
+- Use another object from the photo if it fits the new situation naturally; otherwise use an everyday Indian example. A different situation matters more than using the photo.
+- Do not reuse the previous story, its sentences, its amounts or its rates, and do not mention the previous explanation.
 - All your earlier rules still apply. If the previous explanation contained a mistake, do not repeat it.
 
 Previous explanation:
