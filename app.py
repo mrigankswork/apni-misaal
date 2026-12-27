@@ -46,6 +46,7 @@ Rules:
 - Stay true to real life. Interest and instalments apply to money that is borrowed, owed or saved, for example goods taken on credit (udhaar), never to the goods themselves.
 - State the cause and effect plainly, so the learner sees why it happens and not only that it happens.
 - Never claim to see anything that is not in the given list.
+- Write every amount, rate and count in digits, such as 105 or 5%, never as Hindi or English number words. Choose amounts that stay whole at every step, with no paise or decimals.
 - If you use numbers, keep them small and check that every sum adds up. State an interest, tax or growth rate as a percentage, never as a fixed amount, and give the new amount at each step. Before answering, recalculate every number in your final text.
 - This will be read aloud: no markdown, lists, emojis, brackets or formulas.
 - End with exactly one question asking the learner to explain the concept back in their own words, using the same example. Do not ask for a calculation.
