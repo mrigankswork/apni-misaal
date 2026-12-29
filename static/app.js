@@ -330,6 +330,17 @@ document.querySelectorAll("[data-q]").forEach((idea) =>
 let lesson = null;
 let explained = []; // every explanation of this question, so a retry repeats none of them
 const MAX_PREVIOUS = 5; // the server accepts no more than this
+let nextTry = null; // the next explanation, written while the learner listens to this one
+
+function writeAgain() {
+  return post("/api/explain", { question: lesson.question, previous: explained.slice(-MAX_PREVIOUS) });
+}
+
+// A retry takes about 25 seconds to write. Starting early costs tokens even if it is never used, but saves the wait.
+function prepareNext() {
+  nextTry = writeAgain();
+  nextTry.catch(() => {}); // if this fails, the click tries once more and shows any error
+}
 
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -349,6 +360,7 @@ $("form").addEventListener("submit", async (event) => {
     const { text, hinglish } = await post("/api/explain", { question, objects: things.join(", ") });
     lesson = { question, explanation: text };
     explained = [text];
+    prepareNext();
     $("answerText").textContent = hinglish;
     $("answer").hidden = false;
     reveal("answer");
@@ -367,11 +379,10 @@ $("again").addEventListener("click", async () => {
   stopAudio();
   try {
     say("againStatus", TEXT.rethinking, "busy");
-    const { question } = lesson;
-    const previous = explained.slice(-MAX_PREVIOUS);
-    const { text, hinglish } = await post("/api/explain", { question, objects: things.join(", "), previous });
-    lesson = { question, explanation: text }; // the explain-back check now uses this one
+    const { text, hinglish } = await (nextTry ? nextTry.catch(writeAgain) : writeAgain());
+    lesson = { question: lesson.question, explanation: text }; // the explain-back check now uses this one
     explained.push(text);
+    prepareNext();
     $("answerText").textContent = hinglish;
     $("feedback").hidden = answerPlayer.root.hidden = true;
     $("reply").value = "";

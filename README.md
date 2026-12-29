@@ -11,7 +11,7 @@ Solo entry for the Sarvam Year-End Hackathon, Learn a New Skill track.
 1. Upload a photo. **Gemma 4** lists the things in it, and you can correct the list.
 2. Type a question, or record it (up to 28 seconds). **Saaras** turns speech into text.
 3. **Sarvam 105B** writes a short Hindi explanation around those things, ending with a question for you.
-4. **Bulbul** reads it aloud. The text is shown too. If it is not clear, press "Nahi samjha, dobara samjhao" for a simpler explanation with a different everyday example. This one leaves the photo aside, so the situation really changes.
+4. **Bulbul** reads it aloud. The text is shown too. If it is not clear, press "Nahi samjha, dobara samjhao" for a simpler explanation with a different everyday example. This one leaves the photo aside, so the situation really changes. The page starts writing it while you listen, so the wait is short. This uses tokens even if you never press the button.
 5. You explain it back, by voice or text. **Sarvam 105B** judges whether you got the core idea, and **Bulbul** speaks the feedback. If something is missing, you get a hint and can try again.
 
 Everything on screen is in Hinglish (Hindi in Latin letters), while the voice speaks natural Hindi. The photo is optional. If Gemma 4 is unavailable, the page shows the error and lets you type what is in the photo.
