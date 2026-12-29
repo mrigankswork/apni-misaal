@@ -328,6 +328,8 @@ document.querySelectorAll("[data-q]").forEach((idea) =>
 
 // The page shows Hinglish. The server and the voice get the original Hindi.
 let lesson = null;
+let explained = []; // every explanation of this question, so a retry repeats none of them
+const MAX_PREVIOUS = 5; // the server accepts no more than this
 
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -346,6 +348,7 @@ $("form").addEventListener("submit", async (event) => {
     say("status", TEXT.thinking, "busy");
     const { text, hinglish } = await post("/api/explain", { question, objects: things.join(", ") });
     lesson = { question, explanation: text };
+    explained = [text];
     $("answerText").textContent = hinglish;
     $("answer").hidden = false;
     reveal("answer");
@@ -364,9 +367,11 @@ $("again").addEventListener("click", async () => {
   stopAudio();
   try {
     say("againStatus", TEXT.rethinking, "busy");
-    const { question, explanation: previous } = lesson;
+    const { question } = lesson;
+    const previous = explained.slice(-MAX_PREVIOUS);
     const { text, hinglish } = await post("/api/explain", { question, objects: things.join(", "), previous });
     lesson = { question, explanation: text }; // the explain-back check now uses this one
+    explained.push(text);
     $("answerText").textContent = hinglish;
     $("feedback").hidden = answerPlayer.root.hidden = true;
     $("reply").value = "";
