@@ -6,6 +6,14 @@ A shopkeeper uploads a photo of the shop and asks "compound interest kya hota ha
 
 Solo entry for the Sarvam Year-End Hackathon, Learn a New Skill track.
 
+## Demo video
+
+[![Watch the two-minute demo](docs/demo-poster.jpg)](docs/demo.mp4)
+
+[Watch the demo](docs/demo.mp4) (2 minutes, with sound). The app screens, explanations and answer check are real output from the app. Waiting times are shortened, and the learner's voice is simulated. Every voice in it, including the English narrator, is Sarvam's Bulbul v4.
+
+Shop photo: [N. Vivekananthamoorthy, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vegetable-Shop-Thane-Mumbai-India.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, with phone numbers and QR codes blurred.
+
 ## How it works
 
 1. Upload a photo. **Gemma 4** lists the things in it, and you can correct the list.
@@ -65,3 +73,4 @@ On an exFAT drive, create the virtual environment on your internal disk instead,
 
 - `app.py`: FastAPI server, prompts and Sarvam calls
 - `static/`: the page, in plain HTML and JavaScript
+- `docs/`: the demo video and its preview image
